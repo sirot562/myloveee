@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aku Mau Ngomong Sesuatu...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffb3c6;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        /* Animasi Gambar Lucu */
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #5c5456;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Area Button */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 80px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100; /* Memastikan tombol Yes selalu di depan saat membesar */
+        }
+
+        #btn-yes:hover {
+            background-color: #ff758f;
+        }
+
+        #btn-no {
+            background-color: #8d99ae;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Animasi */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: confetti 3s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <div class="gif-container">
+            <!-- Gambar GIF Kucing Lucu -->
+            <img id="gif-image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW90N3V5cW90bXYzdnZ3NXN2ZXh5bWh5b3g5bW14amNreW9uOHZubyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        </div>
+        <h1 id="question">Do You Love Me? 🥺</h1>
+
+
+        <div class="btn-group">
+            <button id="btn-yes" onclick="accepted()">Yes ✨</button>
+            <button id="btn-no" onclick="growYesButton()">No 😢</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const gifImage = document.getElementById('gif-image');
+        const question = document.getElementById('question');
+        const subText = document.getElementById('sub-text');
+        const card = document.getElementById('main-card');
+
+        // Variabel untuk menyimpan ukuran tombol awal & teks penolakan lucu
+        let currentScale = 1;
+        let paddingX = 30;
+        let paddingY = 12;
+        let fontSize = 1;
+        
+        const noTexts = [
+            "Tidak 😢",
+            "Beneran? 💔",
+            "Coba pikirin lagi... 🥺",
+            "Yakin gak mau? 😭",
+            "Nanti nyesel lho.. 😡",
+            "Gak ada pilihan lain pokoknya! 😜"
+        ];
+        let textIndex = 0;
+
+        // Fungsi ketika tombol "Tidak" ditekan -> Membuat tombol "Yes" membesar
+        function growYesButton() {
+            // 1. Naikkan skala pembesaran tombol Yes
+            currentScale += 0.35;
+            paddingX += 15;
+            paddingY += 8;
+            fontSize += 0.25;
+
+            // 2. Terapkan ukuran baru ke tombol Yes
+            btnYes.style.padding = `${paddingY}px ${paddingX}px`;
+            btnYes.style.fontSize = `${fontSize}rem`;
+            
+            // Jika ukuran sudah terlalu besar, kita tambahkan animasi bergetar
+            if(currentScale > 2.5) {
+                btnYes.style.borderRadius = "20px";
+            }
+
+            // 3. Ubah teks tombol "Tidak" secara berkala agar makin lucu
+            textIndex = (textIndex + 1) % noTexts.length;
+            btnNo.innerText = noTexts[textIndex];
+
+            // 4. Ubah GIF menjadi ekspresi sedih/memohon karena ditolak
+            gifImage.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW90N3V5cW90bXYzdnZ3NXN2ZXh5bWh5b3g5bW14amNreW9uOHZubyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif";
+        }
+
+        // Fungsi ketika tombol "Mau!" (Yes) akhirnya diklik
+        function accepted() {
+            // Sembunyikan tombol
+            btnNo.style.display = 'none';
+            btnYes.style.display = 'none';
+
+            // Ubah teks & GIF menjadi selebrasi sukses diterima
+            question.innerHTML = "i'm so lucky to have you, i'm always happy when i'm around you, you make me so happy, you're so perfect. you make me feel so lucky to have met a girl like you, i really love u. 🥰<br>I Love You! ❤️";
+            subText.innerHTML = "Keputusan yang sangat tepat! Hari ini kita resmi jadian! 🎉";
+            gifImage.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0Zml6M3M4cm04ZHd6ZXpvamZidHd4bXNoanNxcmZubLhocms0MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/j57u6XvAnVAsE6390G/giphy.gif";
+            
+            // Efek card membesar normal kembali saat sukses
+            card.style.transform = "scale(1.05)";
+            card.style.maxWidth = "500px";
+
+            // Jalankan efek hujan love berjatuhan
+            setInterval(createHeart, 250);
+        }
+
+        // Fungsi animasi hujan hati (Love)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+
+            document.body.appendChild(heart);
+
+            // Hapus element love lama agar browser tidak lag
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
